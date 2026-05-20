@@ -1,0 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "IBM Plex Sans", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #2f2a24;
+  background: #f7f1e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-zinc-800;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-paper text-ink;
+    background-image:
+      radial-gradient(circle at top left, rgba(201, 100, 66, 0.12), transparent 32%),
+      radial-gradient(circle at bottom right, rgba(67, 92, 73, 0.12), transparent 30%);
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@keyframes conversation-halo {
+  0% {
+    opacity: 0.38;
+    transform: scale(0.72);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes conversation-orb-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-1px) scale(1.04);
+  }
+}
+
+@keyframes conversation-wave {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scaleY(0.45);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@layer components {
+  .conversation-status-orb {
+    position: relative;
+    display: flex;
+    height: 4.5rem;
+    width: 4.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    overflow: visible;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(145deg, rgba(75, 68, 78, 0.95), rgba(124, 116, 128, 0.9));
+    color: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 36px rgba(77, 67, 82, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    animation: conversation-orb-breathe 2.4s ease-in-out infinite;
+  }
+
+  .conversation-status-orb--paused {
+    background: linear-gradient(145deg, rgba(151, 142, 153, 0.92), rgba(193, 184, 196, 0.88));
+    color: rgba(60, 54, 63, 0.85);
+    animation-play-state: paused;
+  }
+
+  .conversation-status-orb--thinking {
+    background: linear-gradient(145deg, rgba(69, 57, 76, 0.96), rgba(117, 83, 108, 0.9));
+  }
+
+  .conversation-status-orb--listening {
+    background: linear-gradient(145deg, rgba(47, 42, 36, 0.98), rgba(92, 78, 88, 0.92));
+  }
+
+  .conversation-status-orb--speaking {
+    background: linear-gradient(145deg, rgba(47, 42, 36, 0.98), rgba(143, 93, 114, 0.92));
+  }
+
+  .conversation-status-orb--thinking .conversation-equalizer span {
+    animation-duration: 1.3s;
+  }
+
+  .conversation-status-orb--speaking .conversation-equalizer span {
+    animation-duration: 0.62s;
+  }
+
+  .conversation-status-orb::before,
+  .conversation-status-orb::after,
+  .conversation-status-halo {
+    position: absolute;
+    inset: -0.55rem;
+    border-radius: 1.85rem;
+    background: rgba(118, 109, 125, 0.18);
+    content: "";
+    animation: conversation-halo 2.4s ease-out infinite;
+  }
+
+  .conversation-status-orb::after {
+    animation-delay: 0.8s;
+  }
+
+  .conversation-status-halo {
+    animation-delay: 1.6s;
+  }
+
+  .conversation-status-orb--paused::before,
+  .conversation-status-orb--paused::after,
+  .conversation-status-orb--paused .conversation-status-halo,
+  .conversation-status-orb--paused .conversation-equalizer span {
+    animation-play-state: paused;
+    opacity: 0.28;
+  }
+
+  .conversation-equalizer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 1.35rem;
+    align-items: center;
+    gap: 0.18rem;
+  }
+
+  .conversation-equalizer span {
+    display: block;
+    height: 1.05rem;
+    width: 0.18rem;
+    border-radius: 999px;
+    background: currentColor;
+    transform-origin: center;
+    animation: conversation-wave 0.92s ease-in-out infinite;
+  }
+
+  .conversation-equalizer span:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+
+  .conversation-equalizer span:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+}

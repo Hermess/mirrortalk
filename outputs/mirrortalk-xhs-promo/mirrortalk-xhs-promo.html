@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>觅谈 MirrorTalk - 小红书宣传卡片</title>
+  <style>
+    :root {
+      --ink: #171d2b;
+      --muted: #667085;
+      --paper: #fffaf4;
+      --line: rgba(23, 29, 43, 0.14);
+      --orange: #ef6a3d;
+      --green: #158a69;
+      --blue: #315f82;
+      --rose: #d8486f;
+      --dark: #101827;
+      --shadow: 0 30px 80px rgba(23, 29, 43, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(239, 106, 61, 0.17), transparent 28%),
+        radial-gradient(circle at 90% 25%, rgba(21, 138, 105, 0.14), transparent 28%),
+        #efe7dc;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 36px;
+    }
+
+    main.deck {
+      display: grid;
+      gap: 32px;
+    }
+
+    .card {
+      --accent: var(--orange);
+      position: relative;
+      width: 1080px;
+      height: 1440px;
+      overflow: hidden;
+      border-radius: 44px;
+      background:
+        linear-gradient(90deg, rgba(23,29,43,0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(180deg, rgba(23,29,43,0.03) 1px, transparent 1px) 0 0 / 60px 60px,
+        var(--paper);
+      box-shadow: var(--shadow);
+      padding: 70px 74px;
+      page-break-after: always;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      right: -110px;
+      bottom: -105px;
+      width: 390px;
+      height: 390px;
+      border-radius: 45% 55% 48% 52%;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      transform: rotate(-14deg);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 54px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .card[data-accent="orange"] { --accent: var(--orange); }
+    .card[data-accent="green"] { --accent: var(--green); }
+    .card[data-accent="blue"] { --accent: var(--blue); }
+    .card[data-accent="rose"] { --accent: var(--rose); }
+
+    .topbar,
+    .footer,
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: var(--ink);
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--dark);
+      color: #fffaf4;
+      font-weight: 920;
+      font-size: 25px;
+      box-shadow: 0 12px 30px rgba(23, 29, 43, 0.18);
+    }
+
+    .kicker {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      margin-top: 76px;
+      padding: 12px 22px;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, #fff 65%);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 11%, #fff 89%);
+      color: color-mix(in srgb, var(--accent) 76%, #222 24%);
+      font-size: 25px;
+      font-weight: 820;
+    }
+
+    h1 {
+      margin: 28px 0 0;
+      max-width: 920px;
+      font-size: 82px;
+      line-height: 1.04;
+      letter-spacing: 0;
+      font-weight: 940;
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .lead {
+      margin-top: 26px;
+      max-width: 860px;
+      color: #4f5968;
+      font-size: 33px;
+      line-height: 1.48;
+      font-weight: 600;
+    }
+
+    .truth {
+      margin-top: 34px;
+      padding: 30px 34px;
+      border: 2px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 18px 42px rgba(23, 29, 43, 0.07);
+      font-size: 35px;
+      line-height: 1.34;
+      font-weight: 890;
+    }
+
+    .truth small {
+      display: block;
+      margin-top: 18px;
+      color: #697386;
+      font-size: 23px;
+      line-height: 1.45;
+      font-weight: 680;
+    }
+
+    .screen {
+      display: block;
+      width: 100%;
+      border-radius: 26px;
+      border: 2px solid rgba(23,29,43,.12);
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(23,29,43,.16);
+      object-fit: cover;
+    }
+
+    .screen.hero {
+      height: 485px;
+      margin-top: 36px;
+      object-position: center top;
+      transform: rotate(-1.3deg);
+    }
+
+    .screen.full {
+      height: 560px;
+      margin-top: 38px;
+      object-position: center top;
+    }
+
+    .screen.report {
+      height: 560px;
+      margin-top: 36px;
+      object-position: center top;
+    }
+
+    .screen.story {
+      height: 390px;
+      margin-top: 28px;
+      object-position: center top;
+    }
+
+    .screen.roles {
+      height: 360px;
+      margin-top: 28px;
+      object-position: center top;
+    }
+
+    .evidence-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .evidence-strip img {
+      height: 250px;
+      object-position: center top;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid color-mix(in srgb, var(--accent) 26%, #fff 74%);
+      background: rgba(255,255,255,.72);
+      color: #252d3a;
+      font-size: 22px;
+      font-weight: 820;
+      box-shadow: 0 12px 28px rgba(23,29,43,.06);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .mini {
+      min-height: 230px;
+      padding: 26px;
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 18px 42px rgba(23, 29, 43, 0.07);
+    }
+
+    .mini h3 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 35px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .mini p {
+      margin: 15px 0 0;
+      color: #586170;
+      font-size: 25px;
+      line-height: 1.38;
+      font-weight: 580;
+    }
+
+    .flow {
+      display: grid;
+      gap: 17px;
+      margin-top: 42px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 21px 22px;
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255,255,255,.74);
+      box-shadow: 0 18px 42px rgba(23, 29, 43, 0.07);
+    }
+
+    .num {
+      width: 70px;
+      height: 70px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: white;
+      font-size: 29px;
+      font-weight: 920;
+    }
+
+    .step h3 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.18;
+    }
+
+    .step p {
+      margin: 7px 0 0;
+      color: #5b6574;
+      font-size: 23px;
+      line-height: 1.34;
+      font-weight: 580;
+    }
+
+    .quote-wall {
+      display: grid;
+      gap: 16px;
+      margin-top: 42px;
+    }
+
+    .bubble {
+      padding: 24px 26px;
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 18px 42px rgba(23, 29, 43, 0.07);
+      color: #303846;
+      font-size: 28px;
+      line-height: 1.38;
+      font-weight: 750;
+    }
+
+    .bubble span {
+      color: var(--accent);
+      font-weight: 930;
+      margin-right: 12px;
+    }
+
+    .cta {
+      margin-top: 42px;
+      padding: 42px;
+      border-radius: 38px;
+      background: var(--dark);
+      color: #fffaf4;
+      box-shadow: 0 34px 70px rgba(23, 29, 43, 0.25);
+    }
+
+    .cta h2 {
+      margin: 0;
+      font-size: 56px;
+      line-height: 1.1;
+      font-weight: 940;
+    }
+
+    .cta p {
+      margin: 20px 0 0;
+      color: rgba(255,250,244,.78);
+      font-size: 28px;
+      line-height: 1.48;
+      font-weight: 620;
+    }
+
+    .product-name {
+      margin-top: 76px;
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 920;
+      color: var(--accent);
+    }
+
+    .promise {
+      margin-top: 28px;
+      max-width: 900px;
+      font-size: 44px;
+      line-height: 1.22;
+      font-weight: 900;
+      color: #293142;
+    }
+
+    .story-card,
+    .compare-row,
+    .result-card {
+      border: 2px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 18px 42px rgba(23, 29, 43, 0.07);
+    }
+
+    .story-card {
+      margin-top: 36px;
+      padding: 34px;
+    }
+
+    .story-card.compact {
+      padding: 26px 30px;
+    }
+
+    .story-card h2 {
+      margin: 0;
+      font-size: 48px;
+      line-height: 1.12;
+      font-weight: 930;
+    }
+
+    .story-card.compact h2 {
+      font-size: 38px;
+    }
+
+    .story-card p {
+      margin: 22px 0 0;
+      color: #536071;
+      font-size: 30px;
+      line-height: 1.45;
+      font-weight: 640;
+    }
+
+    .story-card.compact p {
+      margin-top: 14px;
+      font-size: 25px;
+    }
+
+    .compare {
+      display: grid;
+      gap: 17px;
+      margin-top: 42px;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 24px 26px;
+    }
+
+    .compare-row b {
+      color: var(--accent);
+      font-size: 30px;
+      font-weight: 930;
+    }
+
+    .compare-row span {
+      color: #394253;
+      font-size: 27px;
+      line-height: 1.36;
+      font-weight: 700;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .result-card {
+      min-height: 190px;
+      padding: 26px;
+    }
+
+    .result-card b {
+      display: block;
+      color: var(--accent);
+      font-size: 33px;
+      line-height: 1.2;
+      font-weight: 930;
+    }
+
+    .result-card span {
+      display: block;
+      margin-top: 14px;
+      color: #586170;
+      font-size: 24px;
+      line-height: 1.36;
+      font-weight: 620;
+    }
+
+    .footer {
+      position: absolute;
+      left: 74px;
+      right: 74px;
+      bottom: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #7a8492;
+      font-size: 23px;
+      font-weight: 680;
+    }
+
+    .page {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page::before {
+      content: "";
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    body.single-page {
+      padding: 0;
+      background: #efe7dc;
+    }
+
+    body.single-page main.deck { gap: 0; }
+    body.single-page .card { border-radius: 0; box-shadow: none; }
+    body.single-page .card:not(.active) { display: none; }
+
+    @media print {
+      body { padding: 0; background: white; }
+      main.deck { gap: 0; }
+      .card { border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <article class="card" data-page="1" data-accent="orange">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>觅谈 MirrorTalk</span></div>
+        <span>vibe coding 实验</span>
+      </div>
+      <section class="content">
+        <div class="product-name">觅谈 MirrorTalk</div>
+        <h1>会接话的<span class="accent">AI 陪练对象</span></h1>
+        <p class="promise">面试、汇报、访谈前，先真实预演一次。</p>
+        <p class="lead">10 分钟被 AI 追问一轮，带走一份复盘报告。不是替你上场，是让你上场前心里有底。</p>
+        <img class="screen hero" src="product-pages/app-02-home.png" alt="MirrorTalk 首页截图" />
+      </section>
+      <div class="footer"><span>先聊一次，再正式上场</span><span class="page">01/08</span></div>
+    </article>
+
+    <article class="card" data-page="2" data-accent="green">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>MirrorTalk</span></div>
+        <span>用了之后发生什么</span>
+      </div>
+      <section class="content">
+        <div class="kicker">先看终点</div>
+        <h1>10 分钟练一轮，<span class="accent">带走一份复盘</span></h1>
+        <p class="lead">不是聊天记录。面试生成面评，汇报生成反馈建议，访谈生成观点闪卡，头脑风暴生成方案和行动清单。</p>
+        <img class="screen report" src="product-pages/app-06-report.png" alt="MirrorTalk 报告示例截图" />
+      </section>
+      <div class="footer"><span>用了之后发生了什么，要先让人看见</span><span class="page">02/08</span></div>
+    </article>
+
+    <article class="card" data-page="3" data-accent="blue">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>MirrorTalk</span></div>
+        <span>一个完整故事</span>
+      </div>
+      <section class="content">
+        <div class="kicker">明天要汇报，今晚先练一次</div>
+        <h1>你上传材料，<span class="accent">选择一个对象</span></h1>
+        <div class="story-card compact">
+          <h2>比如：上传 PPT，选择“张一鸣”。</h2>
+          <p>你开口讲方案。AI 以领导视角接话：结果是什么？证据在哪里？你需要我支持什么？</p>
+        </div>
+        <img class="screen story" src="product-pages/app-03-setup.png" alt="MirrorTalk 准备页截图" />
+        <div class="story-card compact">
+          <h2>练完，再看报告改下一版。</h2>
+          <p>这比在脑子里空想一遍，要更接近真正的会议现场。</p>
+        </div>
+      </section>
+      <div class="footer"><span>不是功能展示，是一次真实预演</span><span class="page">03/08</span></div>
+    </article>
+
+    <article class="card" data-page="4" data-accent="blue">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>MirrorTalk</span></div>
+        <span>为什么不用别的方式</span>
+      </div>
+      <section class="content">
+        <div class="kicker">普通练习少了一个东西：接话</div>
+        <h1>自己练，是背稿。<span class="accent">觅谈练，是对话。</span></h1>
+        <div class="compare">
+          <div class="compare-row"><b>自己练</b><span>容易越练越熟，但没人指出你没答到点上。</span></div>
+          <div class="compare-row"><b>找朋友</b><span>要约时间，也很难持续扮演面试官或领导客户。</span></div>
+          <div class="compare-row"><b>觅谈</b><span>带着你的材料接话，追问，再把复盘报告留下来。</span></div>
+        </div>
+        <img class="screen story" src="product-pages/app-04-conversation.png" alt="MirrorTalk 语音对话页截图" />
+      </section>
+      <div class="footer"><span>差异不是 AI，而是持续接话和复盘</span><span class="page">04/08</span></div>
+    </article>
+
+    <article class="card" data-page="5" data-accent="orange">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>MirrorTalk</span></div>
+        <span>效果证明 1</span>
+      </div>
+      <section class="content">
+        <div class="kicker">不是上传动作，是证据锚点</div>
+        <h1>材料具体，<span class="accent">追问才具体</span></h1>
+        <p class="lead">AI 不再泛泛鼓励。它会沿着你的 JD、PPT、访谈主题追问事实、指标、风险和下一步。</p>
+        <div class="result-grid">
+          <div class="result-card"><b>没材料</b><span>只能问通用问题，像在聊天。</span></div>
+          <div class="result-card"><b>有材料</b><span>追问你的真实内容，像正式评审。</span></div>
+        </div>
+        <img class="screen story" src="product-pages/app-03-setup.png" alt="MirrorTalk 准备页截图" />
+      </section>
+      <div class="footer"><span>效果来自真实上下文，不是凭空表演</span><span class="page">05/08</span></div>
+    </article>
+
+    <article class="card" data-page="6" data-accent="blue">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>MirrorTalk</span></div>
+        <span>效果证明 2</span>
+      </div>
+      <section class="content">
+        <div class="kicker">不是语音功能，是临场压力</div>
+        <h1>说出口，<span class="accent">漏洞才会出现</span></h1>
+        <p class="lead">写稿时很顺，一开口就会卡。觅谈让你在停顿、补充、被追问里提前过一遍。</p>
+        <div class="quote-wall">
+          <div class="bubble"><span>练到 1</span>一句话把问题说清楚。</div>
+          <div class="bubble"><span>练到 2</span>被追问时补证据，而不是重复观点。</div>
+          <div class="bubble"><span>练到 3</span>最后能收成明确下一步。</div>
+        </div>
+        <img class="screen story" src="product-pages/app-04-conversation.png" alt="MirrorTalk 语音对话页截图" />
+      </section>
+      <div class="footer"><span>训练的是临场表达和被追问能力</span><span class="page">06/08</span></div>
+    </article>
+
+    <article class="card" data-page="7" data-accent="green">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>MirrorTalk</span></div>
+        <span>效果证明 3</span>
+      </div>
+      <section class="content">
+        <div class="kicker">不是换头像，是换评审标准</div>
+        <h1>换个人，<span class="accent">问题就变了</span></h1>
+        <p class="lead">乔布斯挑体验，张一鸣问机制，袁家军看治理落地。你会提前知道哪类人会在哪里追问你。</p>
+        <div class="chips">
+          <span class="chip">乔布斯</span>
+          <span class="chip">马斯克</span>
+          <span class="chip">袁家军</span>
+          <span class="chip">张一鸣</span>
+          <span class="chip">费曼</span>
+          <span class="chip">Karpathy</span>
+          <span class="chip">Ilya</span>
+          <span class="chip">Paul Graham</span>
+          <span class="chip">芒格</span>
+          <span class="chip">Naval</span>
+          <span class="chip">塔勒布</span>
+          <span class="chip">张雪峰</span>
+          <span class="chip">郑渊洁</span>
+          <span class="chip">金志鹏</span>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><b>乔布斯</b><span>体验是否足够尖锐。</span></div>
+          <div class="result-card"><b>张一鸣</b><span>机制能不能持续复用。</span></div>
+        </div>
+      </section>
+      <div class="footer"><span>对象越具体，暴露的问题越具体</span><span class="page">07/08</span></div>
+    </article>
+
+    <article class="card" data-page="8" data-accent="rose">
+      <div class="topbar">
+        <div class="brand"><span class="logo">M</span><span>觅谈 MirrorTalk</span></div>
+        <span>给职场人的 AI 预演室</span>
+      </div>
+      <section class="content">
+        <div class="kicker">我为什么要做它</div>
+        <h1>AI 不该只会替你写，<span class="accent">也该陪你练</span></h1>
+        <p class="lead">我用 vibe coding 做了这个原型：选对象，补材料，语音对话，生成报告。它不替你上场。它让你上场前心里有底。</p>
+        <div class="evidence-strip">
+          <img class="screen" src="product-pages/app-05-history.png" alt="MirrorTalk 历史集锦截图" />
+          <img class="screen" src="product-pages/app-06-report.png" alt="MirrorTalk 报告截图" />
+        </div>
+        <div class="cta">
+          <h2>先选今天要面对谁，其余交给我们。</h2>
+          <p>我会继续记录这个 AI 产品从原型、语音链路、材料解析到报告质量的真实迭代。</p>
+        </div>
+      </section>
+      <div class="footer"><span>觅谈 MirrorTalk</span><span class="page">08/08</span></div>
+    </article>
+  </main>
+  <script>
+    const page = new URLSearchParams(location.search).get("page");
+    if (page) {
+      document.body.classList.add("single-page");
+      document.querySelectorAll(".card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.page === page);
+      });
+      document.title = `觅谈 MirrorTalk - 第 ${page} 页`;
+    }
+  </script>
+</body>
+</html>
